@@ -47,7 +47,15 @@ const at = ordered.findIndex((x) => x.s.id === study.id);
 const next = ordered.length > 1 ? ordered[(at + 1) % ordered.length] : undefined;
 
 const { Content, headings } = await render(study);
-const { headline, role, period, platforms, metrics = [], gallery } = study.data;
+const {
+  headline,
+  role,
+  period,
+  platforms,
+  metrics = [],
+  gallery,
+  screensNote = 'Signed-in screens were captured from a local copy filled with made-up demo data, so no real student or customer appears here.',
+} = study.data;
 // "On this page" (spec 0021): the write-up's sections.
 const sections = headings.filter((heading) => heading.depth === 2);
 // The same screens as the home page card, so they carry across the navigation (spec 0021).
@@ -304,10 +312,7 @@ const phone = withFull.filter((shot) => shot.device === 'phone');
         <h2 id="gallery-heading" class="text-h2 font-semibold">
           Screens
         </h2>
-        <p class="text-muted mt-2 mb-8 text-sm">
-          Signed-in screens were captured from a local copy filled with made-up demo data, so no
-          real student or customer appears here.
-        </p>
+        <p class="text-muted mt-2 mb-8 text-sm">{screensNote}</p>
         {desktop.length > 0 && (
           <ul role="list" class="grid gap-8 md:grid-cols-2">
             {desktop.map((shot, n) => {

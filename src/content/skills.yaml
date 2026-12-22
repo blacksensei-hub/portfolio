@@ -16,6 +16,7 @@
     - Bootstrap
     - Tailwind CSS
     - Framer Motion
+    - GSAP
   order: 1
 
 - group: Backend
