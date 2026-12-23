@@ -1,5 +1,5 @@
 allowBuilds:
   esbuild: true
-minimumReleaseAgeExclude:
-  - '@astrojs/react@6.0.6'
-  - astro@7.3.3
+# satori pins an fflate with a known bug. This is the same release line with the fix.
+overrides:
+  'fflate@<0.7.5': 0.7.5

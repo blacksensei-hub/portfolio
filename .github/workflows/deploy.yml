@@ -1,6 +1,7 @@
 # Checks every push to main and every pull request, then uploads the tested
 # dist/ to Cloudflare Pages (spec 0007). main deploys to production; any other
-# branch deploys a preview. Fork pull requests run the checks but never deploy.
+# branch deploys a preview. Fork and Dependabot pull requests run the checks but
+# never deploy: GitHub gives them no secrets.
 name: deploy
 
 on:
@@ -50,7 +51,7 @@ jobs:
 
   deploy:
     needs: check
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
