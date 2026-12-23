@@ -557,6 +557,13 @@ describe('caseStudySchema (spec 0016)', () => {
     expect(studies.safeParse({ ...validStudy, platforms: [] }).success).toBe(false);
   });
 
+  it('accepts a note on where the screens came from, but not an empty or overlong one', () => {
+    const note = 'Screens from the site as built, before launch.';
+    expect(studies.safeParse({ ...validStudy, screensNote: note }).success).toBe(true);
+    expect(studies.safeParse({ ...validStudy, screensNote: '' }).success).toBe(false);
+    expect(studies.safeParse({ ...validStudy, screensNote: 'x'.repeat(201) }).success).toBe(false);
+  });
+
   it('names an unknown key in the error path, at the top level and in a gallery shot', () => {
     const top = studies.safeParse({ ...validStudy, subtitle: 'Nope' });
     const nested = studies.safeParse({ ...validStudy, gallery: [{ ...shot, width: 1600 }] });

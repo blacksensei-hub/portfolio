@@ -40,3 +40,20 @@
   demoUrl: https://urbanpulsee.vercel.app
   repoUrl: https://github.com/blacksensei-hub/UrbanPulse-frontend.git
   order: 1
+
+- slug: gilnova
+  title: Gilnova Properties
+  summary: >-
+    A website for a real estate firm in Ghana, built on one idea: know before
+    you pay. Property filters you can share as a link, a page for every listing
+    with the checks to make before paying, and enquiry forms that open WhatsApp
+    with the message ready.
+  tech:
+    - HTML
+    - CSS
+    - JavaScript
+    - GSAP
+    - Lenis
+  demoUrl: https://gilnovaproperties.vercel.app
+  repoUrl: https://github.com/blacksensei-hub/gilnova-website
+  order: 2

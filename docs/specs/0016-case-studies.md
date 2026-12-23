@@ -7,7 +7,7 @@ One page per project at `/projects/[slug]/`, telling the story the project card 
 ## Content model
 
 - A `caseStudies` collection: one Markdown file per project in `src/content/case-studies/`. The file name is the page slug. The body is the write-up; the frontmatter holds the facts.
-- Frontmatter, strictly validated like every other collection: `project` (a `reference('projects')`, so a missing project fails the build), `headline`, `role`, `period`, `platforms`, up to four `metrics`, and a `gallery` of at least one shot, each with `image`, required `alt`, optional `caption`, and `device` (`desktop` or `phone`).
+- Frontmatter, strictly validated like every other collection: `project` (a `reference('projects')`, so a missing project fails the build), `headline`, `role`, `period`, `platforms`, up to four `metrics`, and a `gallery` of at least one shot, each with `image`, required `alt`, optional `caption`, and `device` (`desktop` or `phone`). An optional `screensNote` (up to 200 characters) replaces the line under the Screens heading, which otherwise says the screens use made-up demo data.
 - Title, summary, stack, links, and cover image come from the referenced project, never duplicated, so the card and the page can't disagree.
 
 ## Page

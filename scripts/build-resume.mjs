@@ -103,7 +103,7 @@ const html = `<!doctype html>
       <div class="item">
         <div class="item-head">
           <span class="item-title">${esc(project.title)}</span>
-          <span class="item-period">${esc([project.demoUrl, project.repoUrl].filter(Boolean).length ? 'Live' : '')}</span>
+          <span class="item-period">${project.demoUrl ? 'Live' : ''}</span>
         </div>
         <div class="item-org">${esc(project.summary)}</div>
         <div class="tech">Stack: ${esc(project.tech.join(', '))}</div>

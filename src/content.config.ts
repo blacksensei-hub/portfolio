@@ -323,6 +323,9 @@ export const caseStudySchema = <R extends z.ZodTypeAny>(image: ImageFunction, pr
       // An interactive walkthrough shown after the write-up (spec 0022): `scan`
       // is AttendX's scroll-driven "how a scan is checked".
       story: z.enum(['scan']).optional(),
+      // The line under the Screens heading, saying where the screens came from.
+      // Absent, the page says they were captured with made-up demo data.
+      screensNote: nonEmpty.max(200).optional(),
       // At most four, so the facts row stays one line on desktop.
       metrics: z
         .array(z.object({ value: nonEmpty.max(12), label: nonEmpty.max(60) }).catchall(unknownKey))

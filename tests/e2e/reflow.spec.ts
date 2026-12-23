@@ -6,7 +6,13 @@ import { expect, test } from '@playwright/test';
  * addresses wrap instead of being cut off.
  */
 
-for (const path of ['/', '/projects/attendx/', '/projects/urbanpulse/', '/styleguide/']) {
+for (const path of [
+  '/',
+  '/projects/attendx/',
+  '/projects/urbanpulse/',
+  '/projects/gilnova/',
+  '/styleguide/',
+]) {
   test(`${path} fits 320px without horizontal scroll`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto(path);
