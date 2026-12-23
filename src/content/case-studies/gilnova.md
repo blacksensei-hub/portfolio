@@ -7,7 +7,7 @@ platforms:
   - Six-page website
   - Desktop and phone
   - WhatsApp enquiries
-screensNote: Screens from the site as built, before launch. The listings are samples with free stock photos, standing in until the client sends real ones.
+screensNote: Screens from the first version of the site. The listings are samples with free stock photos, standing in until the client sends real ones.
 metrics:
   - value: '6'
     label: Pages, with no server and no build step
@@ -93,7 +93,7 @@ The motion steps aside when it should. Screen readers hear each heading as one s
 
 ## Built to hand over
 
-The site is plain HTML, CSS and JavaScript. The deploy folder is the whole website, and it can be uploaded to any host as it is. A README walks through the common changes: adding a listing, changing the WhatsApp number, turning off the samples, and going live. Beside it sits a list of everything the client still needs to confirm or send, and every photo, icon set, font and library is credited.
+The site is plain HTML, CSS and JavaScript. The deploy folder is the whole website, so it can go on any host as it is. It's on Vercel now, where every push to the main branch publishes the site again. A README walks through the common changes: adding a listing, changing the WhatsApp number, turning off the samples, and moving to another web address. Beside it sits a checklist of what the client needs to confirm or send, and every photo, icon set, font and library is credited.
 
 ## The hard parts
 
@@ -101,11 +101,11 @@ The site is plain HTML, CSS and JavaScript. The deploy folder is the whole websi
 - **Updates browsers wouldn't show.** Browsers keep saved copies of stylesheets and scripts, so a fix could go live while returning visitors still got the old file. The same script tags every stylesheet and script link with a fingerprint of the file's contents. The address changes whenever the file does, and browsers fetch the new one. The local preview server tells the browser to keep nothing, so a reload during review always shows the latest version.
 - **Fields that change with the answer.** The brief shows different fields for renting, buying, selling and other services, and a hidden field still holds whatever was typed into it. The WhatsApp message is built only from the fields on screen, so a budget picked under Buy doesn't travel with a message about selling. I checked it by switching choices halfway through and reading the message WhatsApp would receive.
 - **Reveals that hid content from the keyboard.** Sections fade in as they scroll into view, so everything further down starts out invisible. Someone moving through the page with the Tab key could land on a link nobody could see. Focusing anything inside a section that hasn't appeared yet now shows it at once.
-- **Promises the business has to keep.** There are no invented statistics, testimonials, awards or partner logos. Every promise the copy makes that the client hasn't confirmed yet, such as showing the advance on every rental or doing viewings on video for people abroad, is on a checklist for them to approve before launch. The client's service list had a heading that didn't match its only item and a group with nothing in it. Rather than guess, the site uses the closest plain wording, and the questions are on the client's checklist.
+- **Promises the business has to keep.** A website's copy is a list of promises, and the business is the one that has to keep them. So there are no invented statistics, testimonials, awards or partner logos. The promises the copy does make, such as showing the advance on every rental or doing viewings on video for people abroad, are written down in a checklist for the client to go through line by line. Where the brief left something open, the site uses the plainest wording that fits, and the question went on the same list.
 
 ## What's next
 
-- The client's real listings and photos in place of the samples, then going live on their own domain.
+- The client's real listings and photos in place of the samples, then a move to their own domain.
 - A short film for the home page that plays as you scroll, from a site plan drawing to an open front door, once the client approves the idea.
 - Enquiries by email as well as WhatsApp, through a form service.
 
